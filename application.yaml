@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: notifications-test-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: <YOUR_GIT_REPO_URL>   # e.g. https://github.com/you/argocd-notifications.git
+    targetRevision: HEAD
+    path: test-app
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: notifications-test
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
+    syncOptions:
+      - CreateNamespace=true

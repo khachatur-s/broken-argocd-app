@@ -1,0 +1,26 @@
+# Intentionally broken: bad image tag means the pod never becomes Ready.
+# progressDeadlineSeconds is shortened to 30s so Argo CD flips this
+# Deployment to Degraded quickly instead of sitting in Progressing for
+# the default 600s.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-app-degraded
+  labels:
+    app: test-app-degraded
+spec:
+  replicas: 1
+  progressDeadlineSeconds: 30
+  selector:
+    matchLabels:
+      app: test-app-degraded
+  template:
+    metadata:
+      labels:
+        app: test-app-degraded
+    spec:
+      containers:
+        - name: broken
+          image: nginx:this-tag-does-not-exist
+          ports:
+            - containerPort: 80

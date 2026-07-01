@@ -1,0 +1,22 @@
+# Runs every minute and always fails (exit 1, no retries) so a fresh
+# failed Job shows up on each schedule tick.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: test-cronjob-failing
+spec:
+  schedule: "* * * * *"
+  concurrencyPolicy: Replace
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 30
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: fail
+              image: busybox:1.36
+              command: ["/bin/sh", "-c", "echo simulating failure; exit 1"]
