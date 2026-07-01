@@ -21,6 +21,6 @@ spec:
     spec:
       containers:
         - name: broken
-          image: nginx:this-tag-does-not-exist
+          image: nginx:latest
           ports:
             - containerPort: 80
